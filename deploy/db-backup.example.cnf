@@ -1,0 +1,5 @@
+[client]
+host=localhost
+user=YOUR_BACKUP_USER
+password="REPLACE_PRIVATELY"
+# Configure provider-specific verified TLS options if required.

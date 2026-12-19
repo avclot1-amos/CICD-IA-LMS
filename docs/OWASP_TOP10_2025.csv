@@ -1,0 +1,11 @@
+ID,Risk,Implemented mitigation,Evidence,Remaining responsibility,2021 relationship
+A01,Broken Access Control,"Roles, row ownership, CSRF, denied certificate/CAPA actions",test_http.py; user() and validTransition(),SSRF: no user-selected outbound URL; cloud network controls still needed,A01 access; A10 SSRF
+A02,Security Misconfiguration,"Private document root, CSP, generic errors, hardened PHP",check-files.py; header and path tests,Verify real HTTPS/Apache/provider configuration,A05 configuration
+A03,Software Supply Chain Failures,"Composer lock, image digests, SCA, reviewed CI changes","Composer audit, Trivy, CODEOWNERS","Approve Python hashes, OS snapshots, signing and vendor assurance",A06 outdated components
+A04,Cryptographic Failures,"Password hashes, production secure cookies, encrypted/HMAC backup",backup-mac.py; restore evidence,"Database TLS, KMS, at-rest encryption and rotation are external",A02 cryptography
+A05,Injection,"Prepared SQL, HTML escaping, DOM textContent, no request shell execution",SQLi login and stored-XSS UI tests; Semgrep,Continue contextual review for new endpoints,A03 injection
+A06,Insecure Design,"Server-computed scores, locked approval gates, separated roles",Domain unit tests; workflow negatives,"Threat modelling, full recovery and misuse-case review",A04 design
+A07,Authentication Failures,"Password plus passkey UV, token-gated enrolment, throttling, CAPTCHA",FIDO2 Selenium; login rate tests,"Govern recovery, multiple devices, edge limits and physical devices",A07 authentication
+A08,Software or Data Integrity Failures,"Protected main, approved artifact, digest manifest, HMAC events",release.sha256; approvals; audit verification,External immutable archive and signed provenance required,A08 integrity
+A09,Security Logging and Alerting Failures,"Security and approval events, request references, CI results",audit_events; Jenkins archives; monitor failures,"Configure alert routing, SIEM export, clock assurance and retention",A09 logging
+A10,Mishandling of Exceptional Conditions,"Generic errors, input bounds, transaction rollback, fail-closed CAPTCHA",integration rollback; malformed/unauthorised requests,"Chaos, timeout, disk-full and degraded-service tests remain",Distributed across 2021 categories

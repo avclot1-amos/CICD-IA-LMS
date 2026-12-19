@@ -1,0 +1,54 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run init-env.py}
+      MYSQL_DATABASE: lms
+      DB_PASSWORD: ${DB_PASSWORD:?run init-env.py}
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/schema.sql:/schema.sql:ro
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h localhost -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 5s
+      timeout: 3s
+      retries: 40
+    networks: [lab]
+  app:
+    build: .
+    image: amos-lms:${IMAGE_TAG:-lab}
+    env_file: .env
+    ports: ['127.0.0.1:8080:80']
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, php, '-r', "exit(@file_get_contents('http://localhost/Cn7000_lms/api.php?action=health') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    security_opt: [no-new-privileges:true]
+    networks: [lab]
+  selenium:
+    image: selenium/standalone-chrome:4.29.0-20250222
+    profiles: [test]
+    shm_size: 2gb
+    ports: ['127.0.0.1:4444:4444']
+    networks: [lab]
+  restoredb:
+    image: mysql:8.4
+    profiles: [restore]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: lms_restore
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h localhost -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 5s
+      retries: 40
+    networks: [lab]
+networks:
+  lab:
+volumes:
+  dbdata:

@@ -1,0 +1,26 @@
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+{"mode": "plan", "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "previous": null, "target": "https://quizquestapp.com/Cn7000_lms", "promoted": false, "live_data_changed": false, "first_cutover_required": true}
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+Private deployment directories created. Live public directory was not changed. Install private config and backup account before plan/deploy.
+test_existing_public_directory_protected (test_host_release.DeploymentTests.test_existing_public_directory_protected) ... ok
+test_failed_health_rolls_back_pointer_without_database_restore (test_host_release.DeploymentTests.test_failed_health_rolls_back_pointer_without_database_restore) ... ok
+test_first_deploy_failure_removes_only_created_links (test_host_release.DeploymentTests.test_first_deploy_failure_removes_only_created_links) ... ok
+test_plan_never_promotes_or_backs_up (test_host_release.DeploymentTests.test_plan_never_promotes_or_backs_up) ... ok
+test_real_openssl_backup_readback_and_integrity_verifier (test_host_release.DeploymentTests.test_real_openssl_backup_readback_and_integrity_verifier) ... ok
+test_safe_stage_and_permissions (test_host_release.DeploymentTests.test_safe_stage_and_permissions) ... ok
+test_same_sha_different_build_refused (test_host_release.DeploymentTests.test_same_sha_different_build_refused) ... ok
+test_tampered_and_extra_files_refused (test_host_release.DeploymentTests.test_tampered_and_extra_files_refused) ... ok
+test_transport_digest_rejected (test_host_release.DeploymentTests.test_transport_digest_rejected) ... ok
+test_traversal_and_symlink_refused (test_host_release.DeploymentTests.test_traversal_and_symlink_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.278s
+
+OK

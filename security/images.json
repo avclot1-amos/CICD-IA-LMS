@@ -1,0 +1,10 @@
+{
+  "php": "php:8.3-apache",
+  "composer": "composer:2.8",
+  "mysql": "mysql:8.4",
+  "selenium": "selenium/standalone-chrome:4.29.0-20250222",
+  "semgrep": "semgrep/semgrep:1.112.0",
+  "trivy": "aquasec/trivy:0.60.0",
+  "zap": "ghcr.io/zaproxy/zaproxy:2.16.0",
+  "k6": "grafana/k6:0.57.0"
+}

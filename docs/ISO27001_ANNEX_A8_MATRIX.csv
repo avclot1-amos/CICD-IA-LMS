@@ -1,0 +1,35 @@
+Control,Topic (summary),Status,Evidence and limitations,Owner
+8.1,User endpoint devices,External,"Endpoint inventory, patching, disk encryption, EDR",IT
+8.2,Privileged access rights,Partial,Runtime least privilege; independently review DB/Jenkins/GitLab admins,IT
+8.3,Information access restriction,Implemented + test,Role/ownership checks; negative HTTP tests,Process owners
+8.4,Access to source code,Configuration required,"Private GitLab, protected main, CODEOWNERS enforcement",Repository owner
+8.5,Secure authentication,Implemented + validation,Password plus passkey; recovery/device validation outstanding,IAM
+8.6,Capacity management,Partial,k6 health workload; business transaction/soak extension needed,Operations
+8.7,Protection against malware,External,Endpoint/container host controls and upload policy,IT
+8.8,Management of technical vulnerabilities,Partial,Composer/Trivy/ZAP/Sonar reports; remediation SLA and patch ownership,Security
+8.9,Configuration management,Partial,"Compose, PHP config, locks; server baseline drift checks",Operations
+8.10,Information deletion,Dry-run + external approval,Disposal inventory; provider execution and verification,Records owner
+8.11,Data masking,Synthetic lab,No real data; production masked exports require separate process,Data owner
+8.12,Data leakage prevention,Partial,"Role restriction, private paths; DLP and export monitoring external",Security
+8.13,Information backup,Lab implemented,Encrypted dump/MAC/isolated logical restore; full-system recovery outstanding,Operations
+8.14,Redundancy of information processing facilities,External,Single-instance lab; HA design/failover not implemented,Infrastructure
+8.15,Logging,Partial,HMAC audit register; independent immutable export needed,Security
+8.16,Monitoring activities,Partial,Read-only smoke; alert routing/SIEM required,Operations
+8.17,Clock synchronisation,External,Host NTP evidence and UTC correlation,Infrastructure
+8.18,Use of privileged utility programs,Configuration required,Restricted CI/DB/backup utilities and admin activity review,IT
+8.19,Installation of software on operational systems,Configuration required,Reviewed release artifact; host install privileges,Operations
+8.20,Networks security,Partial,Unpublished DB and loopback web; production segmentation needed,Infrastructure
+8.21,Security of network services,External,"Provider SLA, TLS, firewall and network monitoring",Infrastructure
+8.22,Segregation of networks,Partial,Separate lab project and restore DB; trusted-agent isolation required,Infrastructure
+8.23,Web filtering,External,Organisational egress controls and browser policies,IT
+8.24,Use of cryptography,Partial,"Password hashing, backup encryption/MAC; TLS/KMS lifecycle external",Security
+8.25,Secure development life cycle,Partial,MR/test/release workflow; threat model and competence records,Development
+8.26,Application security requirements,Partial,Acceptance criteria and server gates; approved requirements baseline,Product owner
+8.27,Secure system architecture and engineering principles,Partial,"Trust boundaries, least privilege; independent architecture review",Architect
+8.28,Secure coding,Implemented examples,"Prepared SQL, encoding, CSRF, bounds; continuing peer review",Development
+8.29,Security testing in development and acceptance,Partial,Layered lab tests; manual/physical-host validation still needed,QA/Security
+8.30,Outsourced development,External,"Supplier agreements, access and deliverable assurance",Procurement
+8.31,"Separation of development, test and production environments",Configuration required,Separate agents/accounts/DB; no live invasive testing,Operations
+8.32,Change management,Partial,Protected main/review/approval; live integration separate,Change owner
+8.33,Test information,Implemented lab,Synthetic seed; protected CI artifacts and secrets,QA
+8.34,Protection of information systems during audit testing,Partial,"Target allowlists, isolated active tests; agreed audit rules of engagement",Lead auditor

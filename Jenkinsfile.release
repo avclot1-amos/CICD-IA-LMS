@@ -1,0 +1,30 @@
+// TRUSTED separate job. Configure SCM to protected main only; no user-selected ref or PR Jenkinsfile.
+// Use separate folder-scoped credentials and a dedicated agent. Configure release-approvers / auditors.
+pipeline {
+  agent { label 'amos-trusted-release' }
+  options { timestamps(); disableConcurrentBuilds(); timeout(time:150,unit:'MINUTES') }
+  environment { COMPOSE_PROJECT_NAME="amoscirelease${BUILD_NUMBER}"; IMAGE_TAG="release${BUILD_NUMBER}" }
+  stages {
+    stage('Protected source') { steps { sh 'git fetch origin main; test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"'; script { env.SEED_PASSWORD=java.util.UUID.randomUUID().toString(); env.BACKUP_KEY_FILE="${pwd(tmp:true)}/backup-key" }; sh 'umask 077; openssl rand -hex 48 > "$BACKUP_KEY_FILE"'; sh 'scripts/ci.sh preflight' } }
+    stage('All release tests') { steps { sh 'for phase in unit build functional passkey sast dast load stress restore; do scripts/ci.sh "$phase" || exit $?; done' } }
+    stage('Approved baseline comparison') { steps { withCredentials([file(credentialsId:'amos-approved-load-baseline',variable:'BASELINE_FILE')]) { sh 'python3 scripts/compare-baseline.py "$BASELINE_FILE" reports/load.json > reports/baseline-comparison.json' } } }
+    stage('SonarQube quality gate') { steps { withSonarQubeEnv('AmosSonar') { sh 'set +x; SONAR_TOKEN="$SONAR_AUTH_TOKEN" sonar-scanner -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300' } } }
+    stage('Review evidence') { steps { sh 'scripts/ci.sh evidence'; archiveArtifacts artifacts:'reports/**',fingerprint:true; script {
+      env.REVIEWER=input(message:'Confirm peer-reviewed main SHA and passed test evidence. Approve simulated release?',submitter:'release-approvers',submitterParameter:'REVIEWER')
+      env.VERIFIER=input(message:'Independent verification of restore, residual risks and release approval',submitter:'auditors',submitterParameter:'VERIFIER')
+      if(env.REVIEWER==env.VERIFIER) error('Two distinct approvers required')
+      writeJSON file:'reports/approvals.json',json:[reviewer:env.REVIEWER,verifier:env.VERIFIER,commit:env.GIT_COMMIT,build:env.BUILD_URL]
+    } } }
+    stage('Simulated promotion') { steps { sh 'scripts/package-release.sh'; sh 'python3 scripts/smoke.py > reports/post-release-smoke.json'; echo 'Local release artifact promoted. No external hosting upload performed.' } }
+  }
+  post {
+    always {
+      sh 'scripts/ci.sh evidence'
+      junit testResults:'reports/phpunit.xml,reports/http.xml,reports/ui.xml,reports/passkey.xml,reports/webauthn-protocol.xml',allowEmptyResults:true
+      archiveArtifacts artifacts:'reports/**,releases/*.tar.gz',allowEmptyArchive:true,fingerprint:true
+      sh 'scripts/ci.sh cleanup'
+      sh 'rm -f "$BACKUP_KEY_FILE"'
+      deleteDir()
+    }
+  }
+}

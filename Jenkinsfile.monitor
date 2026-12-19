@@ -1,0 +1,8 @@
+// Trusted read-only monitoring job; opt in by creating the job. No active scanner or load tests.
+pipeline {
+  agent { label 'amos-monitor' }
+  triggers { cron('H/30 * * * *') }
+  options { timestamps(); disableConcurrentBuilds(); timeout(time:2,unit:'MINUTES'); buildDiscarder(logRotator(numToKeepStr:'90')) }
+  stages { stage('Read-only HTTPS checks') { steps { sh 'mkdir -p reports; python3 scripts/smoke.py https://quizquestapp.com/Cn7000_lms > reports/live-smoke.json' } } }
+  post { always { archiveArtifacts artifacts:'reports/live-smoke.json',allowEmptyArchive:true } }
+}

@@ -1,0 +1,10 @@
+# Install only after authorising monitoring and adjusting repository/python paths.
+# Low-impact health checks every 30 minutes; logs must be protected and rotated.
+*/30 * * * * cd /opt/amos-lms && /usr/bin/flock -n /tmp/amos-monitor.lock /usr/bin/python3 scripts/smoke.py https://quizquestapp.com/Cn7000_lms >> /var/log/amos/health.jsonl 2>&1
+# Nightly backup / weekly restore use separate governed jobs, never destructive live tests.
+# Monthly disposal inventory (dry-run only):
+0 3 1 * * cd /opt/amos-lms && /usr/bin/python3 scripts/disposal.py >> /var/log/amos/disposal.jsonl 2>&1
+
+# Synthetic lab-only nightly backup and isolated restore. Provision the private random key first.
+# Never run against an unreviewed production Compose project.
+15 2 * * * cd /opt/amos-lms-lab && BACKUP_KEY_FILE=/etc/amos-lab/backup.key /usr/bin/flock -n /tmp/amos-backup.lock bash scripts/backup-restore.sh >> /var/log/amos/backup.log 2>&1

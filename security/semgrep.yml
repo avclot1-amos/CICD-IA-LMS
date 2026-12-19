@@ -1,0 +1,25 @@
+rules:
+  - id: php-dynamic-eval
+    languages: [php]
+    severity: ERROR
+    message: Do not execute dynamically constructed PHP.
+    pattern: eval(...)
+  - id: php-shell-input
+    languages: [php]
+    severity: ERROR
+    message: Never pass request values to a shell.
+    pattern-either:
+      - pattern: shell_exec($_GET[$X])
+      - pattern: system($_POST[$X])
+  - id: php-sql-concatenation
+    languages: [php]
+    severity: ERROR
+    message: Use bound parameters for SQL values.
+    pattern-either:
+      - pattern: sql($A . $_GET[$B], ...)
+      - pattern: sql($A . $_POST[$B], ...)
+  - id: dom-innerhtml
+    languages: [javascript]
+    severity: ERROR
+    message: Use textContent or explicit DOM nodes for untrusted data.
+    pattern: $X.innerHTML = $Y
